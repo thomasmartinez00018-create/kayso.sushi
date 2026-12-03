@@ -117,6 +117,7 @@ export const Hero: React.FC<HeroProps> = ({ onViewMenu, onOpenBuilder, onRedirec
             <div className="pill-accent-muted bg-black/50 backdrop-blur-md px-4 py-3">
               <p className="text-gray-400 text-[9px] font-bold uppercase tracking-[0.15em] mb-0.5">{hoy.etiqueta}</p>
               <p className="text-white text-sm font-bold leading-none">{hoy.detalle}</p>
+              {hoy.detalle2 && <p className="text-white text-sm font-bold leading-none mt-1">{hoy.detalle2}</p>}
             </div>
             <div className="pill-accent-muted bg-black/50 backdrop-blur-md px-4 py-3">
               <p className="text-gray-400 text-[9px] font-bold uppercase tracking-[0.15em] mb-0.5">Zona de entrega</p>

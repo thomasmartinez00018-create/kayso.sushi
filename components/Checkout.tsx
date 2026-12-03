@@ -24,7 +24,9 @@ export const Checkout: React.FC<CheckoutProps> = ({ onBack, onComplete }) => {
   const atencion = fraseAtencion();
 
   const [customerName, setCustomerName] = useState('');
-  const [branch, setBranch] = useState<Branch | null>(null);
+  // (03-dic-2026) Con Gelly cerrada, Perón es la única sucursal: tenían que tocarla igual para seguir.
+  // 75 de 158 personas que llegaron a este paso (02 al 29-nov) no mandaron el pedido. Queda elegida sola.
+  const [branch, setBranch] = useState<Branch | null>(gellyDisponible ? null : 'peron');
   const [mode, setMode] = useState<DeliveryMode | null>(null);
   const [address, setAddress] = useState('');
   const [payment, setPayment] = useState<PaymentMethod | null>(null);

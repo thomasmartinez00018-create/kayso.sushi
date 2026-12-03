@@ -18,11 +18,17 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onRedirect }
   // Se esconde mientras un CTA de la página esté visible (no pisar botones del hero/sucursales/CTA final)
   const [ctaVisible, setCtaVisible] = useState(false);
 
+  // (03-dic-2026) En la primera pantalla del celular el botón con texto tapaba "4,7 en Google, +180 reseñas".
+  // Mientras se ve la primera pantalla va solo el círculo con el ícono; al bajar vuelve el texto.
+  const [compacto, setCompacto] = useState(true);
+
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 1500);
     const handleScroll = () => {
       if (window.scrollY > 300) setVisible(true);
+      setCompacto(window.scrollY < window.innerHeight * 0.6);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => {
       clearTimeout(timer);
@@ -95,13 +101,13 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onRedirect }
         // EMPTY CART: classic WhatsApp CTA
         <button
           onClick={handleWhatsApp}
-          className="relative flex items-center gap-2.5 bg-[#0B7A3E] hover:bg-[#096632] text-white rounded-full shadow-2xl transition-all duration-200 hover:scale-105 active:scale-95 px-5 py-3.5"
+          className={`relative flex items-center justify-center gap-2.5 bg-[#0B7A3E] hover:bg-[#096632] text-white rounded-full shadow-2xl transition-all duration-200 hover:scale-105 active:scale-95 ${compacto ? 'w-14 h-14' : 'px-5 py-3.5'}`}
           style={{ boxShadow: '0 4px 24px rgba(37,211,102,0.45)' }}
           aria-label="Pedí por WhatsApp"
         >
           <span className="absolute inset-0 rounded-full bg-[#0B7A3E] animate-ping opacity-25 pointer-events-none"></span>
-          <MessageCircle size={20} className="flex-shrink-0 relative z-10" />
-          <span className="font-black text-sm whitespace-nowrap relative z-10">Pedí por WhatsApp</span>
+          <MessageCircle size={compacto ? 26 : 20} className="flex-shrink-0 relative z-10" />
+          {!compacto && <span className="font-black text-sm whitespace-nowrap relative z-10">Pedí por WhatsApp</span>}
         </button>
       )}
 
